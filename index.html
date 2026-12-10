@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- Source Trace:
+     File: site/templates/page.html
+     REF_IDs: DOC_002, DOC_003, SYN_003, SYN_007, SYN_012, WEB_JSON_001, WEB_SEC_003
+     Logic: The one shared showcase page (approved design s3-design). tools/build_site.py fills the dollar placeholders;
+            the small script below adds the theme switch (remembered), the minimap, chart inspection by pointer and
+            keyboard with the linked table, and the zoom pop-up that carries the section's meaning. A strict content
+            policy allows nothing from other sites (deny by default).
+     Connections: filled by tools/build_site.py; styled by site/assets/style.css; checked by tools/check_site.py. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'sha256-Epp90O/vOvL6bZj7Bl8v4MinhR5kBt/MFv39l/3t7ic='; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Curriculum vitae of Iason Papadopoulos: research and development in human-in-the-loop AI systems.">
+<title>CV · Iason Papadopoulos</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="minimap" aria-label="On this page">
+<a href="#overview"><span class="block" aria-hidden="true"></span>Overview</a><a href="#download"><span class="block" aria-hidden="true"></span>Download</a><a href="#profile"><span class="block" aria-hidden="true"></span>Profile</a><a href="#showcases"><span class="block" aria-hidden="true"></span>Showcases</a><a href="#research"><span class="block" aria-hidden="true"></span>Research</a>
+<button class="switch" type="button" data-theme-switch aria-label="Switch to the light theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="word">Light</span></button>
+</nav>
+<div class="page">
+<header class="topbar">
+<a class="brand" href="https://github.com/RoboticSuit">Iason Papadopoulos</a>
+<nav class="nav" aria-label="Site"><a href="https://github.com/RoboticSuit">Projects</a><a href="#showcases" class="wide">Showcases</a><a href="Iason-Papadopoulos-CV.pdf">Download</a></nav>
+</header>
+<main id="main">
+<div class="hero" id="overview" data-map="Overview"><p class="eyebrow">Curriculum vitae · December 2026</p><h1>Iason Papadopoulos</h1><p class="lede">Researcher and Developer, Human-in-the-Loop AI Systems · Information Technology, UI and UX</p><dl class="stats"><div><dt>6</dt><dd>research and design projects</dd></div><div><dt>7</dt><dd>systems built since July 2026</dd></div><div><dt>3</dt><dd>public showcases</dd></div></dl></div><section id="download" data-map="Download"><p class="eyebrow">Download and contact</p><div class="links"><a href="Iason-Papadopoulos-CV.pdf">↓  CV, colour (PDF)</a><a href="Iason-Papadopoulos-CV-black-and-white.pdf">↓  CV, black and white (PDF)</a><a href="mailto:iason.papadopoulos@acg.edu">→  iason.papadopoulos@acg.edu</a><a href="https://www.linkedin.com/in/iasonas-papadopoulos-b003603a6/">→  LinkedIn</a><a href="https://github.com/RoboticSuit">→  GitHub</a></div></section><section id="profile" data-map="Profile"><p class="eyebrow">Profile</p><p>Information Technology undergraduate (UI and UX, Deree, graduating spring 2027) with five months of full-time, self-directed research and development in human-in-the-loop AI systems. Builds research and engineering tools for governed AI code generation, literature review and custom semantics, and applies them in research and design work. Core principle: traceability, with every claim tied to its source and every generated change to a requirement.</p></section><section id="showcases" data-map="Showcases"><p class="eyebrow">Showcases</p><div class="links"><a href="https://roboticsuit.github.io/governed-code-generation/">→  Governed code generation</a><p class="caption">AI-assisted development where a person stays in charge of every change.</p><a href="https://roboticsuit.github.io/literature-review-engine/">→  Literature review engine</a><p class="caption">The researcher does the full cognitive work of research; the tool only automates the rest.</p><a href="https://roboticsuit.github.io/custom-semantics-engine/">→  Custom semantics engine</a><p class="caption">A custom semantics engine tool.</p></div></section><section id="research" data-map="Research"><p class="eyebrow">Research</p><ol class="steps"><li><span class="n">01</span><span>A Hybrid Modality for AI-Assisted Full-Stack Development (individual research project, Dec 2026)</span></li><li><span class="n">02</span><span>Implementations of Reversibility in Agentic AI (co-authored literature review, Oct 2026)</span></li><li><span class="n">03</span><span>Chipmunk for Discord (human-computer interaction with design thinking, Dec 2026)</span></li><li><span class="n">04</span><span>Coworking Digital Ecosystem for WorkHub City (digital transformation, Dec 2026)</span></li><li><span class="n">05</span><span>Interface Design Choices for Data-Dense Dashboards (independent systematic review, Sep 2026)</span></li><li><span class="n">06</span><span>SDN, Federated Learning and TensorFlow (enabling technologies, Dec 2026)</span></li></ol></section>
+</main>
+<footer><p>© 2026 Iason Papadopoulos. The code is private; this page shows the work and its measured results.</p></footer>
+</div>
+<div class="phonebar" aria-label="Sections and theme">
+<button class="sections" type="button" aria-expanded="false" aria-controls="section-list"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="5" height="7" rx="1"/><rect x="4" y="12" width="5" height="4" rx="1"/><rect x="4" y="18" width="5" height="3" rx="1"/><path d="M12 6.5h8M12 14h8M12 19.5h8"/></svg><span class="current-name">Overview</span><span class="count"></span></button>
+<button class="switch" type="button" data-theme-switch aria-label="Switch to the light theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="word">Light</span></button>
+</div>
+<nav class="section-list" id="section-list" aria-label="Sections"><a href="#overview">Overview</a><a href="#download">Download</a><a href="#profile">Profile</a><a href="#showcases">Showcases</a><a href="#research">Research</a></nav>
+<dialog class="zoom" aria-labelledby="zoom-title">
+<button class="close" type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close <kbd>Esc</kbd></button>
+<div class="zoom-grid"><div class="zoom-meaning"></div><div class="zoom-chart"></div></div>
+</dialog>
+<script>
+"use strict";
+// Named values (no magic numbers in the logic below).
+const THEME_KEY = "showcase-theme";
+const TIP_GAP = 12;
+const ZOOM_SCALE_CLASS = "zoomed";
+const NO_INDEX = -1;
+const KEY_STEP = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+
+// [SETTER] REF_ID: SYN_012 — Applies a theme and updates every switch's symbol, word and spoken label.
+function applyTheme(themeName) {
+  document.documentElement.setAttribute("data-theme", themeName);
+  const targetName = themeName === "dark" ? "light" : "dark";
+  for (const button of document.querySelectorAll("[data-theme-switch]")) {
+    button.setAttribute("aria-label", "Switch to the " + targetName + " theme");
+    button.querySelector(".sun").style.display = targetName === "light" ? "" : "none";
+    button.querySelector(".moon").style.display = targetName === "dark" ? "" : "none";
+    button.querySelector(".word").textContent = targetName === "light" ? "Light" : "Dark";
+  }
+}
+
+// [INITIALIZER] REF_ID: SYN_003 — Dark by default; the reader's own choice is remembered.
+function initTheme() {
+  let stored = null;
+  try { stored = window.localStorage.getItem(THEME_KEY); } catch (error) { stored = null; }
+  applyTheme(stored === "light" ? "light" : "dark");
+  for (const button of document.querySelectorAll("[data-theme-switch]")) {
+    button.addEventListener("click", function onSwitch() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { window.localStorage.setItem(THEME_KEY, next); } catch (error) { return; }
+    });
+  }
+}
+
+// [INITIALIZER] REF_ID: SYN_012 — Minimap and phone section list: block height follows section length; the section in view is marked.
+function initMinimap() {
+  const sections = Array.from(document.querySelectorAll("main [data-map]"));
+  const total = sections.reduce(function sum(acc, section) { return acc + section.offsetHeight; }, 0);
+  const MAP_HEIGHT = 300;
+  for (const section of sections) {
+    const block = document.querySelector('.minimap a[href="#' + section.id + '"] .block');
+    if (block !== null && total > 0) { block.style.height = Math.max(8, Math.round(section.offsetHeight / total * MAP_HEIGHT)) + "px"; }
+  }
+  const counter = document.querySelector(".phonebar .count");
+  const nameLabel = document.querySelector(".phonebar .current-name");
+  const observer = new IntersectionObserver(function onSeen(entries) {
+    for (const entry of entries) {
+      if (entry.isIntersecting !== true) { continue; }
+      const index = sections.indexOf(entry.target);
+      for (const link of document.querySelectorAll(".minimap a, .section-list a")) {
+        link.classList.toggle("here", link.getAttribute("href") === "#" + entry.target.id);
+      }
+      nameLabel.textContent = entry.target.getAttribute("data-map");
+      counter.textContent = (index + 1) + " of " + sections.length;
+    }
+  }, { rootMargin: "-35% 0px -60% 0px" });
+  for (const section of sections) { observer.observe(section); }
+  const toggle = document.querySelector(".sections");
+  const list = document.getElementById("section-list");
+  toggle.addEventListener("click", function onSections() {
+    const open = list.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  for (const link of list.querySelectorAll("a")) {
+    link.addEventListener("click", function onPick() { list.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); });
+  }
+}
+
+// [HANDLER] REF_ID: SYN_003, SYN_012 — Marks one data point in a chart (bar or line point), shows its tooltip and lights its table row.
+function inspect(figure, index) {
+  const points = JSON.parse(figure.getAttribute("data-points"));
+  const tip = figure.querySelector(".tip");
+  const status = figure.querySelector(".status");
+  for (const element of figure.querySelectorAll(".active")) { element.classList.remove("active"); }
+  for (const row of document.querySelectorAll('tr[data-chart="' + figure.id + '"]')) { row.classList.remove("linked"); }
+  if (index === NO_INDEX) { figure.classList.remove("inspecting"); tip.classList.remove("on"); return; }
+  const point = points[index];
+  figure.classList.add("inspecting");
+  figure.setAttribute("data-index", String(index));
+  for (const element of figure.querySelectorAll('[data-i="' + index + '"]')) { element.classList.add("active"); }
+  const guide = figure.querySelector(".guide");
+  const dot = figure.querySelector(".focus-dot");
+  if (guide !== null) { guide.setAttribute("x1", point.x); guide.setAttribute("x2", point.x); dot.setAttribute("cx", point.x); dot.setAttribute("cy", point.y); }
+  for (const row of document.querySelectorAll('tr[data-chart="' + figure.id + '"][data-i="' + index + '"]')) { row.classList.add("linked"); }
+  tip.querySelector(".when").textContent = point.when;
+  tip.querySelector(".what").textContent = point.what;
+  tip.querySelector(".more").textContent = point.more;
+  const svg = figure.querySelector("svg.plot");
+  const box = svg.getBoundingClientRect();
+  const frame = figure.getBoundingClientRect();
+  const scale = box.width / svg.viewBox.baseVal.width;
+  const anchorX = box.left - frame.left + point.x * scale;
+  const anchorY = box.top - frame.top + point.y * scale;
+  tip.classList.add("on");
+  let left = anchorX + TIP_GAP;
+  if (left + tip.offsetWidth > frame.width) { left = anchorX - TIP_GAP - tip.offsetWidth; }
+  tip.style.left = Math.max(0, left) + "px";
+  tip.style.top = Math.max(0, anchorY - tip.offsetHeight / 2) + "px";
+  status.textContent = point.when + ": " + point.what + ". " + point.more;
+}
+
+// [HANDLER] REF_ID: SYN_012 — Finds the data point nearest to the pointer along the chart's horizontal axis.
+function nearestIndex(figure, clientX) {
+  const points = JSON.parse(figure.getAttribute("data-points"));
+  const svg = figure.querySelector("svg.plot");
+  const box = svg.getBoundingClientRect();
+  const x = (clientX - box.left) * svg.viewBox.baseVal.width / box.width;
+  let best = 0;
+  for (let pointIndex = 1; pointIndex < points.length; pointIndex++) {
+    if (Math.abs(points[pointIndex].x - x) < Math.abs(points[best].x - x)) { best = pointIndex; }
+  }
+  return best;
+}
+
+// [EVENT_LISTENER] REF_ID: SYN_003, SYN_012 — Pointer, keyboard and table-row inspection for one chart figure.
+function wireChart(figure) {
+  const svg = figure.querySelector("svg.plot");
+  const count = JSON.parse(figure.getAttribute("data-points")).length;
+  svg.addEventListener("pointermove", function onMove(event) { inspect(figure, nearestIndex(figure, event.clientX)); });
+  svg.addEventListener("pointerleave", function onLeave() { inspect(figure, NO_INDEX); });
+  svg.addEventListener("focus", function onFocus() {
+    const current = Number(figure.getAttribute("data-index") || "0");
+    inspect(figure, current);
+  });
+  svg.addEventListener("blur", function onBlur() { inspect(figure, NO_INDEX); });
+  svg.addEventListener("keydown", function onKey(event) {
+    if (event.key in KEY_STEP) {
+      event.preventDefault();
+      const current = Number(figure.getAttribute("data-index") || "0");
+      inspect(figure, Math.min(count - 1, Math.max(0, current + KEY_STEP[event.key])));
+    } else if (event.key === "Escape") { inspect(figure, NO_INDEX); }
+    else if (event.key === "Enter") { event.preventDefault(); openZoom(figure); }
+  });
+  for (const row of document.querySelectorAll('tr[data-chart="' + figure.id + '"]')) {
+    row.addEventListener("pointerenter", function onRow() { inspect(figure, Number(row.getAttribute("data-i"))); });
+    row.addEventListener("pointerleave", function onRowOut() { inspect(figure, NO_INDEX); });
+  }
+  const button = figure.querySelector(".enlarge");
+  if (button !== null) { button.addEventListener("click", function onEnlarge() { openZoom(figure); }); }
+  svg.addEventListener("click", function onChartClick() { openZoom(figure); });
+}
+
+// [HANDLER] REF_ID: SYN_012, WEB_JSON_001 — Opens the zoom pop-up: the chart enlarged and still inspectable, with the section's meaning beside it.
+function openZoom(figure) {
+  if (figure.classList.contains(ZOOM_SCALE_CLASS)) { return; }
+  const dialog = document.querySelector("dialog.zoom");
+  const meaning = JSON.parse(figure.getAttribute("data-meaning"));
+  const side = dialog.querySelector(".zoom-meaning");
+  side.textContent = "";
+  const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = meaning.eyebrow; side.appendChild(eyebrow);
+  const title = document.createElement("h2"); title.id = "zoom-title"; title.textContent = meaning.title; side.appendChild(title);
+  for (const part of meaning.parts) {
+    const heading = document.createElement("h3"); heading.textContent = part.heading; side.appendChild(heading);
+    const text = document.createElement("p"); text.textContent = part.text; side.appendChild(text);
+  }
+  const noticeHeading = document.createElement("h3"); noticeHeading.textContent = "What to notice"; side.appendChild(noticeHeading);
+  const list = document.createElement("ol");
+  meaning.notes.forEach(function addNote(note, noteIndex) {
+    const item = document.createElement("li");
+    const number = document.createElement("span"); number.className = "n"; number.textContent = String(noteIndex + 1).padStart(2, "0");
+    item.appendChild(number); item.appendChild(document.createTextNode(note.text)); list.appendChild(item);
+  });
+  side.appendChild(list);
+  const source = document.createElement("p"); source.className = "source"; source.textContent = meaning.source; side.appendChild(source);
+  const holder = dialog.querySelector(".zoom-chart");
+  holder.textContent = "";
+  const copy = figure.cloneNode(true);
+  copy.id = figure.id + "-zoom";
+  copy.classList.add(ZOOM_SCALE_CLASS);
+  copy.classList.remove("inspecting");
+  copy.removeAttribute("data-index");
+  for (const element of copy.querySelectorAll(".active")) { element.classList.remove("active"); }
+  copy.querySelector(".tip").classList.remove("on");
+  for (const button of copy.querySelectorAll(".enlarge")) { button.remove(); }
+  holder.appendChild(copy);
+  const hint = document.createElement("p"); hint.className = "hint"; hint.textContent = "Hover, or focus the chart and use the arrow keys, for any point."; holder.appendChild(hint);
+  wireChart(copy);
+  dialog.showModal();
+}
+
+// [INITIALIZER] REF_ID: SYN_012 — Wires every chart, the pop-up's close control and the theme, minimap and section list.
+function init() {
+  initTheme();
+  initMinimap();
+  for (const figure of document.querySelectorAll("figure.chart")) { wireChart(figure); }
+  const dialog = document.querySelector("dialog.zoom");
+  dialog.querySelector("[data-close]").addEventListener("click", function onClose() { dialog.close(); });
+  dialog.addEventListener("click", function onBackdrop(event) { if (event.target === dialog) { dialog.close(); } });
+}
+
+init();
+</script>
+</body>
+</html>

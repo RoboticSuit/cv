@@ -1,0 +1,198 @@
+/* Source Trace:
+ * File: site/assets/style.css
+ * REF_IDs: DOC_002, DOC_003, SYN_007, WEB_SEC_003
+ * Logic: The approved showcase look (Figma QyBQqdH4d5UckDkizhyuw6, design task s3-design): dark theme by default and a
+ *        light theme by the switch, AAA text colours, muted violet section labels, the blue switch as the only coloured
+ *        control at rest, semantic hover colours, sticky minimap, phone bottom bar, chart states and the zoom pop-up.
+ *        No rule here loads anything from another site (fonts are copied next to the page).
+ * Connections: linked from site/templates/page.html; copied into each built page folder by tools/build_site.py.
+ */
+
+@font-face { font-family: "Outfit"; font-weight: 500; src: url("fonts/OutfitMedium.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Outfit"; font-weight: 600; src: url("fonts/OutfitSemiBold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 400; src: url("fonts/DMSans.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 400; font-style: italic; src: url("fonts/DMSansItalic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 500; src: url("fonts/DMSansMedium.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "DM Mono"; font-weight: 400; src: url("fonts/DMMono.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "DM Mono"; font-weight: 500; src: url("fonts/DMMonoMedium.ttf") format("truetype"); font-display: swap; }
+
+/* ---- Themes: dark is the default; light comes from the switch (approved brand of project showcase). ---- */
+:root, html[data-theme="dark"] {
+  --page: #121214; --surface: #1a1a1d; --raised: #232328; --rule: #2e2e33;
+  --ink: #f2f1ee; --body: #dad9d5; --meta: #a9a9af;
+  --bar-old: #8e8e94; --bar-current: #edece8; --label: #b49ce8;
+  --info: #6fb2ff; --info-text: #6fb2ff; --pass: #3ee08f; --caution: #fcc01e; --fail: #ff5c6c;
+  --info-ground: rgba(111, 178, 255, 0.16); --scrim: rgba(8, 8, 10, 0.82);
+  --shadow: none;
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --page: #faf9f6; --surface: #ffffff; --raised: #ffffff; --rule: #dedcd6;
+  --ink: #0c0c0d; --body: #26262a; --meta: #4f4f55;
+  --bar-old: #6a6a70; --bar-current: #26262a; --label: #5e3a94;
+  --info: #0a6cff; --info-text: #1668e3; --pass: #15803d; --caution: #b45309; --fail: #d1002a;
+  --info-ground: rgba(10, 108, 255, 0.10); --scrim: rgba(18, 18, 20, 0.55);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  color-scheme: light;
+}
+
+/* ---- Base type: Outfit headings, DM Sans text, DM Mono numbers and dates. ---- */
+* { box-sizing: border-box; }
+html { background: var(--page); scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--body); font: 400 17px/1.6 "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; color: var(--ink); margin: 0; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.05; }
+h2 { font-size: 1.375rem; font-weight: 500; line-height: 1.25; }
+p { margin: 0; max-width: 680px; }
+a { color: var(--body); text-decoration: none; }
+a:hover, a:focus-visible { color: var(--info-text); }
+:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; border-radius: 4px; }
+.mono { font-family: "DM Mono", ui-monospace, monospace; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; background: var(--surface); color: var(--ink); padding: 8px 12px; z-index: 30; }
+
+/* ---- Layout: one 880 px reading column, minimap in the left gutter on wide screens. ---- */
+.page { max-width: 880px; margin: 0 auto; padding: 32px 20px 120px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-family: "Outfit"; font-weight: 600; font-size: 16px; color: var(--ink); }
+.nav { display: flex; gap: 28px; font-weight: 500; font-size: 15px; }
+.hero { padding-top: 96px; display: grid; gap: 16px; }
+.eyebrow { font-family: "Outfit"; font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); }
+.lede { font-size: 23px; line-height: 1.4; color: var(--body); max-width: 720px; }
+.stats { display: flex; flex-wrap: wrap; gap: 24px 64px; padding-top: 32px; margin: 0; }
+.stats div { min-width: 180px; }
+.stats dt { font-family: "DM Mono"; font-weight: 500; font-size: 40px; line-height: 1.1; color: var(--ink); }
+.stats dd { margin: 4px 0 0; font-size: 15px; color: var(--meta); max-width: 220px; }
+section { padding-top: 72px; display: grid; gap: 18px; scroll-margin-top: 24px; }
+.caption { font-size: 16px; color: var(--meta); max-width: 680px; }
+ol.steps, ul.points { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 680px; }
+ol.steps li { display: grid; grid-template-columns: 32px 1fr; gap: 16px; }
+ol.steps .n { font-family: "DM Mono"; font-weight: 500; font-size: 15px; color: var(--meta); line-height: 1.75; }
+ul.points li { display: grid; grid-template-columns: 12px 1fr; gap: 12px; }
+ul.points li::before { content: "\2022"; color: var(--meta); }
+.links { display: grid; gap: 10px; font-weight: 500; }
+footer { padding-top: 80px; font-size: 13px; color: var(--meta); }
+
+/* ---- Tables: rows need lines to be read (the one place lines are kept). ---- */
+table { border-collapse: collapse; width: 100%; max-width: 880px; font-size: 16px; }
+th { font-family: "Outfit"; font-weight: 500; font-size: 14px; color: var(--meta); text-align: left; padding: 12px 12px 12px 0; }
+td { padding: 12px 12px 12px 0; border-top: 1px solid var(--rule); color: var(--body); }
+td:first-child { color: var(--ink); font-weight: 500; }
+td.num { font-family: "DM Mono"; }
+tr.linked td { background: var(--info-ground); color: var(--ink); font-weight: 500; }
+tr.linked td:first-child { box-shadow: inset 3px 0 0 var(--info); }
+details > summary { cursor: pointer; font-weight: 500; font-size: 15px; color: var(--body); list-style: none; }
+details > summary::before { content: "\25B8  "; }
+details[open] > summary::before { content: "\25BE  "; }
+details table { margin-top: 12px; }
+
+/* ---- Charts: bars and line in neutral greys; inspection turns the focused mark bright blue. ---- */
+figure.chart { margin: 0; position: relative; }
+.chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.enlarge { background: none; border: 0; padding: 4px 0; font: 500 13px "DM Sans"; color: var(--meta); cursor: zoom-in; display: inline-flex; gap: 6px; align-items: center; }
+.enlarge:hover, .enlarge:focus-visible { color: var(--info-text); }
+.enlarge svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+.plot { width: 100%; height: auto; display: block; overflow: visible; cursor: crosshair; }
+.plot .bar.old { fill: var(--bar-old); }
+.plot .bar.current { fill: var(--bar-current); }
+.plot .series-label.old { fill: var(--meta); }
+.plot .series-label.current { fill: var(--body); }
+.plot .series-label { font: 500 14px "Outfit"; }
+.plot .value, .plot .tick, .plot .mark-label { font: 400 11px "DM Mono"; fill: var(--meta); }
+.plot .tick { font: 400 13px "DM Sans"; }
+.plot .axis { stroke: var(--meta); stroke-width: 1; }
+.plot .line { fill: none; stroke: var(--bar-current); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.plot .dot { fill: var(--ink); }
+.plot .guide { stroke: var(--info); stroke-width: 1.5; opacity: 0; }
+.plot .focus-dot { fill: var(--info); opacity: 0; }
+.plot .hit { fill: transparent; }
+.plot .note-marker { display: none; }
+figure.zoomed .plot .note-marker { display: inline; }
+figure.zoomed .chart-head, figure.zoomed .caption, figure.zoomed .mark-label { display: none; }
+.plot .note-marker rect { fill: var(--rule); }
+.plot .note-marker text { font: 500 11px "DM Mono"; fill: var(--ink); }
+figure.inspecting .bar { opacity: 0.3; }
+figure.inspecting .bar.active { opacity: 1; fill: var(--info); }
+figure.inspecting .value.active { fill: var(--ink); font-weight: 500; }
+/* At rest, passed stays neutral and only failures carry colour (red = the alert); inspected, passed turns green
+   (ISO 3864 / ANSI Z535: green passed, red failed). */
+.plot .bar.pass { fill: var(--bar-current); }
+figure.inspecting .bar.pass.active { fill: var(--pass); }
+.plot .bar.fail, figure.inspecting .bar.fail.active { fill: var(--fail); }
+figure.inspecting .line { opacity: 0.55; }
+figure.inspecting .guide, figure.inspecting .focus-dot { opacity: 1; }
+.tip { position: absolute; pointer-events: none; background: var(--raised); box-shadow: var(--shadow); border-radius: 10px;
+  padding: 12px 14px; display: grid; gap: 4px; min-width: 200px; opacity: 0; transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease; z-index: 5; }
+.tip.on { opacity: 1; transform: none; }
+.tip .when { font: 400 12px "DM Mono"; color: var(--meta); }
+.tip .what { font: 500 18px "Outfit"; color: var(--ink); }
+.tip .more { font-size: 13px; color: var(--body); }
+.hint { font-size: 13px; color: var(--meta); }
+.status { position: absolute; left: -9999px; }
+
+/* ---- Minimap: sticky in the left gutter; block height = section length; white = here, blue = click target. ---- */
+.minimap { position: fixed; left: 56px; top: 152px; display: none; gap: 6px; z-index: 10; }
+.minimap a { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--meta); }
+.minimap .block { width: 28px; min-height: 8px; border-radius: 3px; background: var(--rule); }
+.minimap a.here { color: var(--ink); font-weight: 500; }
+.minimap a.here .block { background: var(--ink); }
+.minimap a:hover, .minimap a:focus-visible { color: var(--info-text); }
+.minimap a:hover .block, .minimap a:focus-visible .block { background: var(--info); }
+.switch { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 12px; border: 0; border-radius: 999px;
+  background: var(--info-ground); color: var(--info-text); font: 500 14px "DM Sans"; cursor: pointer; width: max-content; }
+.switch svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.switch:hover { background: var(--info); color: var(--page); }
+@media (min-width: 1240px) { .minimap { display: grid; } .phonebar { display: none !important; } }
+
+/* ---- Phone: the minimap becomes a sticky bottom bar with the section list and the same switch. ---- */
+.phonebar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: var(--surface); box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.3); z-index: 10; }
+.phonebar .switch { margin-top: 0; }
+.sections { background: none; border: 0; color: var(--ink); font: 500 15px "DM Sans"; display: inline-flex; gap: 8px; align-items: center; }
+.sections svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+.sections .count { color: var(--meta); font-weight: 400; font-size: 13px; }
+.section-list { position: fixed; left: 12px; bottom: 70px; background: var(--raised); border-radius: 12px; padding: 8px; display: none; z-index: 11; }
+.section-list.open { display: grid; }
+.section-list a { padding: 10px 12px; border-radius: 8px; }
+.section-list a.here { color: var(--ink); font-weight: 500; }
+
+/* ---- Zoom pop-up: the chart enlarged with the page's own meaning beside it; the page below is inert. ---- */
+dialog.zoom { width: min(1240px, 94vw); max-height: 92vh; border: 0; border-radius: 16px; padding: 72px 48px 40px; background: var(--surface); color: var(--body); }
+dialog.zoom::backdrop { background: var(--scrim); }
+.zoom-grid { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 48px; align-items: start; }
+.zoom h2 { font-size: 26px; margin: 14px 0 18px; }
+.zoom h3 { font-size: 15px; font-weight: 500; margin: 16px 0 6px; }
+.zoom p, .zoom li { font-size: 15px; line-height: 1.5; }
+.zoom ol { padding: 0; margin: 0; list-style: none; display: grid; gap: 8px; }
+.zoom ol .n { font-family: "DM Mono"; font-weight: 500; color: var(--meta); margin-right: 10px; }
+.zoom .source { font-size: 13px; color: var(--meta); margin-top: 14px; }
+.close { position: absolute; right: 32px; top: 24px; background: none; border: 0; color: var(--body); font: 500 14px "DM Sans";
+  display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.close svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.close kbd { font: 400 12px "DM Mono"; color: var(--meta); }
+@media (max-width: 900px) { .zoom-grid { grid-template-columns: 1fr; } dialog.zoom { padding: 28px 20px; } }
+
+/* ---- Small screens and reduced motion. ---- */
+@media (max-width: 600px) {
+  .page { padding: 20px 20px 96px; }
+  .nav { gap: 18px; }
+  .nav .wide { display: none; }
+  .hero { padding-top: 48px; }
+  .lede { font-size: 18px; }
+  .stats { flex-direction: column; gap: 14px; }
+  .stats div { display: flex; align-items: baseline; gap: 12px; }
+  .stats dt { font-size: 28px; }
+  section { padding-top: 48px; }
+  body { font-size: 16px; }
+  /* The chart is drawn 880 units wide and shown about 340 px wide: type is set in chart units so it reads at
+     roughly 11 to 13 px; small values hide here (the table keeps every value). */
+  .plot .value { font-size: 26px; }
+  .plot .value.minor { display: none; }
+  .plot .tick, .plot .series-label { font-size: 30px; }
+  .plot.dense .tick, .plot.dense .value { font-size: 23px; }
+  .plot .mark-label { font-size: 24px; }
+  .plot .note-marker text { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tip { transition: none; } }
